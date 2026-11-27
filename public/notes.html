@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CappyHub — Notes</title>
+
+    <meta
+        name="description"
+        content="CappyHub — Organize your study notes and documents."
+    >
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Notes CSS -->
+    <link rel="stylesheet" href="notes.css">
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <!-- Logo -->
+
+            <a href="/" class="logo">
+
+                <div class="logo-icon">
+                    <img
+                        src="assets/logo.png"
+                        alt="CappyHub logo"
+                    >
+                </div>
+
+                <div class="logo-text">
+
+                    <span>
+                        Cappy<span class="logo-highlight">Hub</span>
+                    </span>
+
+                    <small>
+                        Student Resource Finder
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <!-- Navigation -->
+
+            <nav class="nav-links">
+
+                <a href="dashboard.html">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+                <a href="resources.html">
+                    <i class="fa-solid fa-book-open"></i>
+                    Resources
+                </a>
+
+                <a href="map.html">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    Map
+                </a>
+
+                <a href="/notes" class="active">
+                    <i class="fa-solid fa-note-sticky"></i>
+                    Notes
+                </a>
+
+                <a href="about.html">
+                    <i class="fa-solid fa-circle-info"></i>
+                    About
+                </a>
+
+            </nav>
+
+
+            <!-- Right actions -->
+
+            <div class="nav-actions">
+
+                <a href="favorites.html" title="Favorites">
+                    <i class="fa-regular fa-heart"></i>
+                </a>
+
+                <a href="profile.html" title="Profile">
+                    <i class="fa-regular fa-user"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         NOTES PAGE
+    ====================================================== -->
+
+    <main class="notes-page">
+
+        <div class="notes-container">
+
+
+            <!-- =================================================
+                 PAGE HEADER
+            ================================================== -->
+
+            <section class="notes-header">
+
+                <div>
+
+                    <p class="eyebrow">
+                        STAY ORGANIZED
+                    </p>
+
+                    <h1>
+                        My Notes
+                    </h1>
+
+                    <p class="notes-description">
+                        Organize your study notes into folders
+                        and keep everything in one place.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="createFolderBtn"
+                >
+                    <i class="fa-solid fa-folder-plus"></i>
+                    New Folder
+                </button>
+
+            </section>
+
+
+            <!-- =================================================
+                 SEARCH
+            ================================================== -->
+
+            <div class="notes-search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="notesSearch"
+                    placeholder="Search folders and notes..."
+                    aria-label="Search folders and notes"
+                >
+
+            </div>
+
+
+            <!-- =================================================
+                 MAIN NOTES WORKSPACE
+            ================================================== -->
+
+            <section class="notes-workspace">
+
+
+                <!-- =============================================
+                     FOLDER SIDEBAR
+                ============================================== -->
+
+                <aside class="folder-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h2>Folders</h2>
+
+                            <span id="folderCount">
+                                0 folders
+                            </span>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="icon-button"
+                            id="sidebarCreateFolder"
+                            title="Create folder"
+                        >
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="folder-list"
+                        id="folderList"
+                    >
+
+                        <!-- Folders will be created by JavaScript -->
+
+                        <div
+                            class="empty-folders"
+                            id="emptyFolders"
+                        >
+
+                            <i class="fa-regular fa-folder-open"></i>
+
+                            <h3>No folders yet</h3>
+
+                            <p>
+                                Create a folder first
+                                to start writing notes.
+                            </p>
+
+                            <button
+                                type="button"
+                                class="secondary-btn"
+                                id="emptyCreateFolder"
+                            >
+                                <i class="fa-solid fa-folder-plus"></i>
+                                Create Folder
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </aside>
+
+
+                <!-- =============================================
+                     NOTES AREA
+                ============================================== -->
+
+                <section class="notes-panel">
+
+
+                    <!-- No folder selected -->
+
+                    <div
+                        class="notes-empty-state"
+                        id="notesEmptyState"
+                    >
+
+                        <div class="empty-illustration">
+                            <i class="fa-regular fa-note-sticky"></i>
+                        </div>
+
+                        <h2>
+                            Select a folder
+                        </h2>
+
+                        <p>
+                            Choose a folder from the left
+                            to view or create your notes.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Folder selected -->
+
+                    <div
+                        class="folder-content"
+                        id="folderContent"
+                        hidden
+                    >
+
+                        <!-- Folder header -->
+
+                        <div class="folder-header">
+
+                            <div>
+
+                                <div class="folder-title-row">
+
+                                    <i
+                                        class="fa-solid fa-folder"
+                                        id="selectedFolderIcon"
+                                    ></i>
+
+                                    <h2 id="selectedFolderName">
+                                        Folder
+                                    </h2>
+
+                                </div>
+
+                                <p id="selectedFolderInfo">
+                                    0 notes
+                                </p>
+
+                            </div>
+
+
+                            <div class="folder-actions">
+
+                                <button
+                                    type="button"
+                                    class="secondary-btn"
+                                    id="uploadDocumentBtn"
+                                >
+                                    <i class="fa-solid fa-file-arrow-up"></i>
+                                    Upload Document
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="primary-btn"
+                                    id="createNoteBtn"
+                                >
+                                    <i class="fa-solid fa-plus"></i>
+                                    New Note
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="danger-icon-button"
+                                    id="deleteFolderBtn"
+                                    title="Delete folder"
+                                >
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Hidden document input -->
+
+                        <input
+                            type="file"
+                            id="documentInput"
+                            accept=".txt,.doc,.docx"
+                            hidden
+                        >
+
+
+                        <!-- Notes list -->
+
+                        <div
+                            class="notes-list"
+                            id="notesList"
+                        >
+
+                            <!-- Notes will be generated here -->
+
+                            <div
+                                class="empty-notes"
+                                id="emptyNotes"
+                            >
+
+                                <i class="fa-regular fa-file-lines"></i>
+
+                                <h3>
+                                    No notes in this folder
+                                </h3>
+
+                                <p>
+                                    Create your first note
+                                    or upload a document.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =========================================
+                         NOTE EDITOR
+                    ========================================== -->
+
+                    <div
+                        class="note-editor"
+                        id="noteEditor"
+                        hidden
+                    >
+
+                        <!-- Editor header -->
+
+                        <div class="editor-header">
+
+                            <button
+                                type="button"
+                                class="back-button"
+                                id="backToNotesBtn"
+                            >
+                                <i class="fa-solid fa-arrow-left"></i>
+                                Back to notes
+                            </button>
+
+                            <div class="editor-actions">
+
+                                <button
+                                    type="button"
+                                    class="save-button"
+                                    id="saveNoteBtn"
+                                >
+                                    <i class="fa-solid fa-check"></i>
+                                    Save
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="danger-button"
+                                    id="deleteNoteBtn"
+                                >
+                                    <i class="fa-solid fa-trash"></i>
+                                    Delete
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Note title -->
+
+                        <input
+                            type="text"
+                            id="noteTitle"
+                            class="note-title-input"
+                            placeholder="Note heading..."
+                            maxlength="150"
+                        >
+
+
+                        <!-- Formatting toolbar -->
+
+                        <div
+                            class="editor-toolbar"
+                            role="toolbar"
+                            aria-label="Text formatting"
+                        >
+
+                            <!-- Bold -->
+
+                            <button
+                                type="button"
+                                class="toolbar-button"
+                                data-command="bold"
+                                title="Bold"
+                            >
+                                <i class="fa-solid fa-bold"></i>
+                            </button>
+
+
+                            <!-- Underline -->
+
+                            <button
+                                type="button"
+                                class="toolbar-button"
+                                data-command="underline"
+                                title="Underline"
+                            >
+                                <i class="fa-solid fa-underline"></i>
+                            </button>
+
+
+                            <span class="toolbar-divider"></span>
+
+
+                            <!-- Text size -->
+
+                            <button
+                                type="button"
+                                class="toolbar-button size-button"
+                                data-font-size="small"
+                                title="Small text"
+                            >
+                                A
+                            </button>
+
+                            <button
+                                type="button"
+                                class="toolbar-button size-button medium"
+                                data-font-size="medium"
+                                title="Medium text"
+                            >
+                                A
+                            </button>
+
+                            <button
+                                type="button"
+                                class="toolbar-button size-button large"
+                                data-font-size="large"
+                                title="Large text"
+                            >
+                                A
+                            </button>
+
+
+                            <span class="toolbar-divider"></span>
+
+
+                            <!-- Highlight -->
+
+                            <button
+                                type="button"
+                                class="toolbar-button highlight-button"
+                                data-command="highlight"
+                                title="Highlight text"
+                            >
+                                <i class="fa-solid fa-highlighter"></i>
+                            </button>
+
+                        </div>
+
+
+                        <!-- Editable note body -->
+
+                        <div
+                            id="noteBody"
+                            class="note-body"
+                            contenteditable="true"
+                            data-placeholder="Start writing your note..."
+                            spellcheck="true"
+                        ></div>
+
+
+                        <!-- Editor footer -->
+
+                        <div class="editor-footer">
+
+                            <span id="noteLastSaved">
+                                Not saved yet
+                            </span>
+
+                            <span id="wordCount">
+                                0 words
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         CREATE FOLDER MODAL
+    ====================================================== -->
+
+    <div
+        class="modal-overlay"
+        id="folderModal"
+        hidden
+    >
+
+        <div
+            class="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="folderModalTitle"
+        >
+
+            <button
+                type="button"
+                class="modal-close"
+                id="closeFolderModal"
+                aria-label="Close"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="modal-icon">
+                <i class="fa-solid fa-folder-plus"></i>
+            </div>
+
+            <h2 id="folderModalTitle">
+                Create a Folder
+            </h2>
+
+            <p>
+                Give your folder a name to organize
+                your notes.
+            </p>
+
+            <label for="folderName">
+                Folder name
+            </label>
+
+            <input
+                type="text"
+                id="folderName"
+                placeholder="e.g. Database Management"
+                maxlength="80"
+                autocomplete="off"
+            >
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="cancelFolderBtn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="confirmFolderBtn"
+                >
+                    <i class="fa-solid fa-folder-plus"></i>
+                    Create Folder
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         ERROR / MESSAGE TOAST
+    ====================================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    >
+
+        <i id="toastIcon" class="fa-solid fa-circle-info"></i>
+
+        <span id="toastMessage">
+            Message
+        </span>
+
+    </div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="notes.js?v=20261024-folder-save-fix2"></script>
+
+</body>
+
+</html>

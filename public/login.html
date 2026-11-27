@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>CappyHub - Login</title>
+
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+
+    <!-- Login CSS -->
+
+    <link
+        rel="stylesheet"
+        href="/login.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <main class="auth-page">
+
+
+        <!-- =================================
+             LEFT INFORMATION PANEL
+        ================================== -->
+
+        <section class="info-panel">
+
+
+            <div class="info-content">
+
+
+                <div class="logo-area">
+
+                    <img
+                        src="/assets/logo.png"
+                        alt="CappyHub Logo"
+                    >
+
+                    <div>
+
+                        <h1>CappyHub</h1>
+
+                        <span>
+                            Student Resource Finder
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-message" id="info-message">
+
+
+                    <div class="message-icon">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <h2 id="message-title">
+                            Welcome to CappyHub
+                        </h2>
+
+
+                        <p id="message-text">
+                            Login to access your student
+                            resources and saved information.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Password rules -->
+
+                <div
+                    class="password-rules"
+                    id="password-rules"
+                >
+
+                    <h3>Password must contain:</h3>
+
+
+                    <div
+                        class="rule"
+                        id="rule-length"
+                    >
+
+                        <i class="fa-solid fa-circle"></i>
+
+                        <span>
+                            At least 8 characters
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        class="rule"
+                        id="rule-uppercase"
+                    >
+
+                        <i class="fa-solid fa-circle"></i>
+
+                        <span>
+                            One uppercase letter
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        class="rule"
+                        id="rule-lowercase"
+                    >
+
+                        <i class="fa-solid fa-circle"></i>
+
+                        <span>
+                            One lowercase letter
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        class="rule"
+                        id="rule-number"
+                    >
+
+                        <i class="fa-solid fa-circle"></i>
+
+                        <span>
+                            One number
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        class="rule"
+                        id="rule-special"
+                    >
+
+                        <i class="fa-solid fa-circle"></i>
+
+                        <span>
+                            One special character
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <a
+                href="/"
+                class="home-link"
+            >
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to Home
+
+            </a>
+
+
+        </section>
+
+
+
+        <!-- =================================
+             RIGHT AUTH PANEL
+        ================================== -->
+
+        <section class="auth-panel">
+
+
+            <div class="auth-card">
+
+
+                <!-- Illustration -->
+
+                <div class="illustration-container">
+
+                    <img
+                        src="/assets/login.png"
+                        alt="CappyHub illustration"
+                    >
+
+                </div>
+
+
+                <!-- =================================
+                     LOGIN FORM
+                ================================== -->
+
+                <div
+                    class="form-container"
+                    id="login-container"
+                >
+
+                    <div class="form-heading">
+
+                        <h2>Welcome Back!</h2>
+
+                        <p>
+                            Login to continue to CappyHub
+                        </p>
+
+                    </div>
+
+
+                    <form id="login-form">
+
+
+                        <div class="input-group">
+
+                            <label for="login-identifier">
+                                Email or Username
+                            </label>
+
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-regular fa-user"></i>
+
+                                <input
+                                    type="text"
+                                    id="login-identifier"
+                                    placeholder="Enter email or username"
+                                    autocomplete="username"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label for="login-password">
+                                Password
+                            </label>
+
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-lock"></i>
+
+                                <input
+                                    type="password"
+                                    id="login-password"
+                                    placeholder="Enter password"
+                                    autocomplete="current-password"
+                                    required
+                                >
+
+
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    data-target="login-password"
+                                    aria-label="Show password"
+                                >
+
+                                    <i class="fa-regular fa-eye"></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="auth-button"
+                        >
+
+                            Login
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+
+                    </form>
+
+
+                    <div class="switch-form">
+
+                        <span>
+                            Don't have an account?
+                        </span>
+
+                        <button
+                            type="button"
+                            id="show-register"
+                        >
+                            Create Account
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================
+                     REGISTER FORM
+                ================================== -->
+
+                <div
+                    class="form-container hidden"
+                    id="register-container"
+                >
+
+                    <div class="form-heading">
+
+                        <h2>Create Account</h2>
+
+                        <p>
+                            Join CappyHub and organize
+                            your student resources
+                        </p>
+
+                    </div>
+
+
+                    <form id="register-form">
+
+
+                        <div class="input-group">
+
+                            <label for="register-email">
+                                Email
+                            </label>
+
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-regular fa-envelope"></i>
+
+                                <input
+                                    type="email"
+                                    id="register-email"
+                                    placeholder="Enter your email"
+                                    autocomplete="email"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label for="register-username">
+                                Username
+                            </label>
+
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-regular fa-user"></i>
+
+                                <input
+                                    type="text"
+                                    id="register-username"
+                                    placeholder="Choose a username"
+                                    autocomplete="username"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label for="register-password">
+                                Password
+                            </label>
+
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-lock"></i>
+
+                                <input
+                                    type="password"
+                                    id="register-password"
+                                    placeholder="Create a password"
+                                    autocomplete="new-password"
+                                    required
+                                >
+
+
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    data-target="register-password"
+                                    aria-label="Show password"
+                                >
+
+                                    <i class="fa-regular fa-eye"></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="auth-button"
+                        >
+
+                            Create Account
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+
+                    </form>
+
+
+                    <div class="switch-form">
+
+                        <span>
+                            Already have an account?
+                        </span>
+
+                        <button
+                            type="button"
+                            id="show-login"
+                        >
+                            Login
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Login JavaScript -->
+
+    <script src="/login.js"></script>
+
+</body>
+
+</html>

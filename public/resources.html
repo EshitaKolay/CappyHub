@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CappyHub — Resources</title>
+
+    <meta
+        name="description"
+        content="CappyHub — Free courses and learning resources for students."
+    >
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="resources.css">
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <!-- Logo -->
+
+            <a href="/" class="logo">
+
+                <div class="logo-icon">
+                    <img
+                        src="assets/logo.png"
+                        alt="CappyHub logo"
+                    >
+                </div>
+
+                <div class="logo-text">
+
+                    <span>
+                        Cappy<span class="logo-highlight">Hub</span>
+                    </span>
+
+                    <small>
+                        Student Resource Finder
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <!-- Navigation -->
+
+            <nav class="nav-links">
+
+                <a href="dashboard.html">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+                <a href="resources.html" class="active">
+                    <i class="fa-solid fa-book-open"></i>
+                    Resources
+                </a>
+
+                <a href="map.html">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    Map
+                </a>
+
+                <a href="notes.html">
+                    <i class="fa-solid fa-note-sticky"></i>
+                    Notes
+                </a>
+
+                <a href="about.html">
+                    <i class="fa-solid fa-circle-info"></i>
+                    About
+                </a>
+
+            </nav>
+
+
+            <!-- Right actions -->
+
+            <div class="nav-actions">
+
+                <a href="favorites.html" title="Favorites">
+                    <i class="fa-regular fa-heart"></i>
+                    
+                </a>
+
+                <a href="profile.html" title="Profile">
+                    <i class="fa-regular fa-user"></i>
+                    
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main>
+
+        <!-- Page heading -->
+
+        <section class="resources-hero">
+
+            <div class="container">
+
+                <p class="eyebrow">
+                    LEARN SOMETHING NEW
+                </p>
+
+                <h1>
+                    Learning Resources
+                </h1>
+
+                <p class="hero-description">
+                    Explore free courses and tutorials to build your
+                    technical and professional skills.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             FILTER / SEARCH
+        ================================================== -->
+
+        <section class="resources-section">
+
+            <div class="container">
+
+                <div class="resources-top">
+
+                    <div>
+
+                        <h2>
+                            Explore Courses
+                        </h2>
+
+                        <p>
+                            Find a resource that matches your learning goals.
+                        </p>
+
+                    </div>
+
+
+                    <div class="resource-search">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="text"
+                            id="resourceSearch"
+                            placeholder="Search resources..."
+                            aria-label="Search resources"
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     RESOURCE GRID
+                ================================================== -->
+
+                <div
+                    class="resource-grid"
+                    id="resourceGrid"
+                >
+
+
+                    <!-- JAVA -->
+
+                    <article
+                        class="resource-card"
+                        data-title="Java"
+                        data-category="Programming"
+                    >
+
+                        <div class="resource-icon programming">
+                            <i class="fa-brands fa-java"></i>
+                        </div>
+
+                        <div class="resource-content">
+
+                            <span class="resource-category">
+                                Programming
+                            </span>
+
+                            <h3>
+                                Introduction to Java
+                            </h3>
+
+                            <p>
+                                Learn the fundamentals of Java programming
+                                and build a strong foundation for software
+                                development.
+                            </p>
+
+                            <div class="resource-footer">
+
+                                <span class="platform">
+                                    <i class="fa-solid fa-globe"></i>
+                                    Coursera
+                                </span>
+
+                                <a
+                                    href="https://www.coursera.org/learn/java-introduction"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="open-resource"
+                                >
+                                    Open Course
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- IT -->
+
+                    <article
+                        class="resource-card"
+                        data-title="Information Technology"
+                        data-category="Information Technology"
+                    >
+
+                        <div class="resource-icon technology">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+
+                        <div class="resource-content">
+
+                            <span class="resource-category">
+                                Information Technology
+                            </span>
+
+                            <h3>
+                                Introduction to Information Technology
+                            </h3>
+
+                            <p>
+                                Learn the fundamentals of information
+                                technology and understand its role in
+                                modern organizations.
+                            </p>
+
+                            <div class="resource-footer">
+
+                                <span class="platform">
+                                    <i class="fa-solid fa-globe"></i>
+                                    Alison
+                                </span>
+
+                                <a
+                                    href="https://alison.com/course/introduction-to-information-technology-for-managers-revised"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="open-resource"
+                                >
+                                    Open Course
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- SQL -->
+
+                    <article
+                        class="resource-card"
+                        data-title="SQL"
+                        data-category="Database"
+                    >
+
+                        <div class="resource-icon database">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+
+                        <div class="resource-content">
+
+                            <span class="resource-category">
+                                Database
+                            </span>
+
+                            <h3>
+                                SQL for Beginners
+                            </h3>
+
+                            <p>
+                                Start learning SQL and understand how to
+                                work with databases and structured data.
+                            </p>
+
+                            <div class="resource-footer">
+
+                                <span class="platform">
+                                    <i class="fa-solid fa-globe"></i>
+                                    Alison
+                                </span>
+
+                                <a
+                                    href="https://alison.com/course/sql-for-beginners#google_vignette"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="open-resource"
+                                >
+                                    Open Course
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- POWER BI -->
+
+                    <article
+                        class="resource-card"
+                        data-title="Power BI"
+                        data-category="Data Analytics"
+                    >
+
+                        <div class="resource-icon analytics">
+                            <i class="fa-solid fa-chart-column"></i>
+                        </div>
+
+                        <div class="resource-content">
+
+                            <span class="resource-category">
+                                Data Analytics
+                            </span>
+
+                            <h3>
+                                Microsoft Power BI for Beginners
+                            </h3>
+
+                            <p>
+                                Learn the basics of Power BI and explore
+                                how data can be transformed into useful
+                                visual insights.
+                            </p>
+
+                            <div class="resource-footer">
+
+                                <span class="platform">
+                                    <i class="fa-solid fa-globe"></i>
+                                    Alison
+                                </span>
+
+                                <a
+                                    href="https://alison.com/course/microsoft-power-bi-for-beginners?utm_source=bing&utm_medium=cpc&utm_campaign=531498933&utm_content=1349103304976209&utm_term=kwd-84320162275666:loc-90&msclkid=7e85fb09688b16b1cdc191caad501b23"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="open-resource"
+                                >
+                                    Open Course
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- AI + BIG DATA -->
+
+                    <article
+                        class="resource-card"
+                        data-title="AI and Big Data"
+                        data-category="Artificial Intelligence"
+                    >
+
+                        <div class="resource-icon ai">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+
+                        <div class="resource-content">
+
+                            <span class="resource-category">
+                                Artificial Intelligence
+                            </span>
+
+                            <h3>
+                                AI and Big Data
+                            </h3>
+
+                            <p>
+                                Explore technological risks and the role
+                                of artificial intelligence and big data
+                                in modern learning environments.
+                            </p>
+
+                            <div class="resource-footer">
+
+                                <span class="platform">
+                                    <i class="fa-solid fa-globe"></i>
+                                    Alison
+                                </span>
+
+                                <a
+                                    href="https://alison.com/course/managing-technological-risks-ai-and-big-data-in-the-classroom?utm_source=bing&utm_medium=cpc&utm_campaign=531498932&utm_content=1362297591886381&utm_term=kwd-85144822929881:loc-90&msclkid=998fd7bc81cd1dd80bfbbd7f479a9e09"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="open-resource"
+                                >
+                                    Open Course
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- C++ -->
+
+                    <article
+                        class="resource-card"
+                        data-title="C++"
+                        data-category="Programming"
+                    >
+
+                        <div class="resource-icon cpp">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+
+                        <div class="resource-content">
+
+                            <span class="resource-category">
+                                Programming
+                            </span>
+
+                            <h3>
+                                Best Free C++ Courses
+                            </h3>
+
+                            <p>
+                                Explore free C++ learning resources and
+                                tutorials for beginners and programmers.
+                            </p>
+
+                            <div class="resource-footer">
+
+                                <span class="platform">
+                                    <i class="fa-solid fa-globe"></i>
+                                    GeeksforGeeks
+                                </span>
+
+                                <a
+                                    href="https://www.geeksforgeeks.org/blogs/best-free-cpp-courses/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="open-resource"
+                                >
+                                    Open Course
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- MERN -->
+
+                    <article
+                        class="resource-card"
+                        data-title="MERN Full Stack"
+                        data-category="Web Development"
+                    >
+
+                        <div class="resource-icon web">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+
+                        <div class="resource-content">
+
+                            <span class="resource-category">
+                                Web Development
+                            </span>
+
+                            <h3>
+                                MERN Full Stack
+                            </h3>
+
+                            <p>
+                                Learn full-stack web development using
+                                MongoDB, Express, React and Node.js.
+                            </p>
+
+                            <div class="resource-footer">
+
+                                <span class="platform">
+                                    <i class="fa-solid fa-globe"></i>
+                                    GeeksforGeeks
+                                </span>
+
+                                <a
+                                    href="https://www.geeksforgeeks.org/courses/mern-full-stack-live-course-ibm-certifications"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="open-resource"
+                                >
+                                    Open Course
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- JAVASCRIPT -->
+
+                    <article
+                        class="resource-card"
+                        data-title="JavaScript"
+                        data-category="Web Development"
+                    >
+
+                        <div class="resource-icon javascript">
+                            <i class="fa-brands fa-js"></i>
+                        </div>
+
+                        <div class="resource-content">
+
+                            <span class="resource-category">
+                                Web Development
+                            </span>
+
+                            <h3>
+                                JavaScript Tutorial
+                            </h3>
+
+                            <p>
+                                Learn JavaScript fundamentals and build
+                                interactive web applications.
+                            </p>
+
+                            <div class="resource-footer">
+
+                                <span class="platform">
+                                    <i class="fa-solid fa-globe"></i>
+                                    GeeksforGeeks
+                                </span>
+
+                                <a
+                                    href="https://www.geeksforgeeks.org/javascript/javascript-tutorial/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="open-resource"
+                                >
+                                    Open Course
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- MACHINE LEARNING -->
+
+                    <article
+                        class="resource-card"
+                        data-title="Machine Learning"
+                        data-category="Artificial Intelligence"
+                    >
+
+                        <div class="resource-icon machine-learning">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+
+                        <div class="resource-content">
+
+                            <span class="resource-category">
+                                Artificial Intelligence
+                            </span>
+
+                            <h3>
+                                Machine Learning Tutorial
+                            </h3>
+
+                            <p>
+                                Learn machine learning concepts, algorithms
+                                and techniques through practical tutorials.
+                            </p>
+
+                            <div class="resource-footer">
+
+                                <span class="platform">
+                                    <i class="fa-solid fa-globe"></i>
+                                    GeeksforGeeks
+                                </span>
+
+                                <a
+                                    href="https://www.geeksforgeeks.org/machine-learning/machine-learning-tutorial/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="open-resource"
+                                >
+                                    Open Course
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                </div>
+
+
+                <!-- No results -->
+
+                <div
+                    class="no-results"
+                    id="noResults"
+                    hidden
+                >
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    <h3>
+                        No resources found
+                    </h3>
+
+                    <p>
+                        Try searching for another course or topic.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <p>
+                © 2026 CappyHub · Find. Save. Study.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <script src="resources.js"></script>
+
+</body>
+
+</html>

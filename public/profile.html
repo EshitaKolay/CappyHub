@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profile — CappyHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="profile.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="/" class="logo">
+
+                <div class="logo-icon">
+
+                    <img
+                        src="assets/logo.png"
+                        alt="CappyHub logo"
+                    >
+
+                </div>
+
+                <div class="logo-text">
+
+                    <span>
+                        Cappy<span class="logo-highlight">Hub</span>
+                    </span>
+
+                    <small>
+                        Student Resource Finder
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <nav class="nav-links">
+
+                <a href="dashboard.html">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+                <a href="resources.html">
+                    <i class="fa-solid fa-book-open"></i>
+                    Resources
+                </a>
+
+                <a href="map.html">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    Map
+                </a>
+
+                <a href="notes.html">
+                    <i class="fa-solid fa-note-sticky"></i>
+                    Notes
+                </a>
+
+                <a href="about.html">
+                    <i class="fa-solid fa-circle-info"></i>
+                    About
+                </a>
+
+            </nav>
+
+
+            <div class="nav-actions">
+
+                <a
+                    href="favorites.html"
+                    title="Favorites"
+                    aria-label="Favorites"
+                >
+                    <i class="fa-regular fa-heart"></i>
+                </a>
+
+
+                <a
+                    href="/profile"
+                    class="active"
+                    title="Profile"
+                    aria-label="Profile"
+                >
+                    <i class="fa-regular fa-user"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="profile-page">
+
+        <section class="profile-header">
+
+            <div>
+
+                <p class="eyebrow">
+                    MY ACCOUNT
+                </p>
+
+                <h1>
+                    Profile
+                </h1>
+
+                <p class="profile-subtitle">
+                    Manage your CappyHub account and preferences.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PROFILE CARD ================= -->
+
+        <section class="profile-card">
+
+            <div class="profile-main">
+
+                <div
+                    class="profile-avatar"
+                    id="profileAvatar"
+                >
+                    U
+                </div>
+
+
+                <div class="profile-identity">
+
+                    <h2 id="profileUsername">
+                        Student
+                    </h2>
+
+                    <p id="profileEmail">
+                        student@example.com
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="profile-divider"></div>
+
+
+            <!-- ================= ACCOUNT INFORMATION ================= -->
+
+            <div class="account-section">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h3>
+                            Account Information
+                        </h3>
+
+                        <p>
+                            Your basic CappyHub account details.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="edit-button"
+                        id="editProfileBtn"
+                    >
+                        <i class="fa-solid fa-pen"></i>
+                        Edit Profile
+                    </button>
+
+                </div>
+
+
+                <div class="account-details">
+
+                    <div class="detail-item">
+
+                        <span class="detail-label">
+                            Username
+                        </span>
+
+                        <span
+                            class="detail-value"
+                            id="usernameValue"
+                        >
+                            Student
+                        </span>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span class="detail-label">
+                            Email
+                        </span>
+
+                        <span
+                            class="detail-value"
+                            id="emailValue"
+                        >
+                            student@example.com
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="profile-divider"></div>
+
+
+            <!-- ================= QUICK STATS ================= -->
+
+            <div class="account-section">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h3>
+                            Your CappyHub Activity
+                        </h3>
+
+                        <p>
+                            A quick look at what you have saved.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+
+                        <div>
+
+                            <strong id="favoritesCount">
+                                0
+                            </strong>
+
+                            <span>
+                                Favorites
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-note-sticky"></i>
+                        </div>
+
+                        <div>
+
+                            <strong id="notesCount">
+                                0
+                            </strong>
+
+                            <span>
+                                Notes
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-folder"></i>
+                        </div>
+
+                        <div>
+
+                            <strong id="foldersCount">
+                                0
+                            </strong>
+
+                            <span>
+                                Folders
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="profile-divider"></div>
+
+
+            <!-- ================= ACCOUNT ACTIONS ================= -->
+
+            <div class="account-section">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h3>
+                            Account
+                        </h3>
+
+                        <p>
+                            Manage your account session.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="logout-button"
+                    id="logoutBtn"
+                >
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    <span>
+                        Log out
+                    </span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= DANGER ZONE ================= -->
+
+        <section class="danger-zone">
+
+            <div>
+
+                <h3>
+                    Delete Account
+                </h3>
+
+                <p>
+                    Permanently delete your CappyHub account and
+                    associated account data.
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="delete-account-button"
+                id="deleteAccountBtn"
+            >
+
+                <i class="fa-solid fa-trash"></i>
+
+                Delete Account
+
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= EDIT PROFILE MODAL ================= -->
+
+    <div
+        class="modal-overlay"
+        id="editProfileModal"
+        hidden
+    >
+
+        <div class="modal">
+
+            <button
+                type="button"
+                class="modal-close"
+                id="closeEditModal"
+                aria-label="Close"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+
+            <p class="modal-eyebrow">
+                PROFILE
+            </p>
+
+
+            <h2>
+                Edit Profile
+            </h2>
+
+
+            <p class="modal-description">
+                Update your account information.
+            </p>
+
+
+            <form id="editProfileForm">
+
+                <label for="editUsername">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    id="editUsername"
+                    name="username"
+                    placeholder="Enter your username"
+                    required
+                >
+
+
+                <label for="editEmail">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="editEmail"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="cancel-button"
+                        id="cancelEdit"
+                    >
+                        Cancel
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="save-button"
+                    >
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= DELETE ACCOUNT MODAL ================= -->
+
+    <div
+        class="modal-overlay"
+        id="deleteAccountModal"
+        hidden
+    >
+
+        <div class="modal delete-modal">
+
+            <div class="delete-icon">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+            </div>
+
+
+            <h2>
+                Delete your account?
+            </h2>
+
+
+            <p>
+                This action cannot be undone. Your account and
+                associated data will be permanently deleted.
+            </p>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-button"
+                    id="cancelDelete"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    type="button"
+                    class="confirm-delete-button"
+                    id="confirmDelete"
+                >
+                    Delete Account
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= TOAST ================= -->
+
+    <div
+        class="toast"
+        id="toast"
+        aria-live="polite"
+    >
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Done
+        </span>
+
+    </div>
+
+
+    <script src="profile.js"></script>
+
+</body>
+</html>

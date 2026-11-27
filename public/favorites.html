@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CappyHub — Favorites</title>
+
+    <meta
+        name="description"
+        content="CappyHub favorites — quickly access your saved resources and places."
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="favorites.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         NAVBAR
+         ===================================================== -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="/" class="logo">
+
+                <div class="logo-icon">
+                    <img
+                        src="assets/logo.png"
+                        alt="CappyHub logo"
+                    >
+                </div>
+
+                <div class="logo-text">
+
+                    <span>
+                        Cappy<span class="logo-highlight">Hub</span>
+                    </span>
+
+                    <small>
+                        Student Resource Finder
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <nav class="nav-links">
+
+                <a href="dashboard.html">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+                <a href="resources.html">
+                    <i class="fa-solid fa-book-open"></i>
+                    Resources
+                </a>
+
+                <a href="map.html">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    Map
+                </a>
+
+                <a href="notes.html">
+                    <i class="fa-solid fa-note-sticky"></i>
+                    Notes
+                </a>
+
+                <a href="about.html">
+                    <i class="fa-solid fa-circle-info"></i>
+                    About
+                </a>
+
+            </nav>
+
+
+            <div class="nav-actions">
+
+                <a
+                    href="favorites.html"
+                    class="active"
+                    title="Favorites"
+                    aria-label="Favorites"
+                >
+                    <i class="fa-solid fa-heart"></i>
+                </a>
+
+                <a
+                    href="profile.html"
+                    title="Profile"
+                    aria-label="Profile"
+                >
+                    <i class="fa-regular fa-user"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN
+         ===================================================== -->
+
+    <main class="favorites-page">
+
+        <div class="favorites-container">
+
+
+            <!-- =================================================
+                 PAGE HEADER
+                 ================================================= -->
+
+            <section class="favorites-header">
+
+                <div>
+
+                    <p class="section-eyebrow">
+                        YOUR SAVED PLACES & RESOURCES
+                    </p>
+
+                    <h1>
+                        Favorites
+                    </h1>
+
+                    <p class="favorites-description">
+                        Keep the resources and places you want
+                        to come back to close at hand.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 FILTER / SEARCH
+                 ================================================= -->
+
+            <section class="favorites-toolbar">
+
+                <div class="favorites-search">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="search"
+                        id="favoritesSearch"
+                        placeholder="Search your favorites..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <div class="favorites-filters">
+
+                    <button
+                        type="button"
+                        class="filter-btn active"
+                        data-filter="all"
+                    >
+                        All
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-btn"
+                        data-filter="resource"
+                    >
+                        <i class="fa-solid fa-book-open"></i>
+                        Resources
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-btn"
+                        data-filter="place"
+                    >
+                        <i class="fa-solid fa-location-dot"></i>
+                        Places
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-btn"
+                        data-filter="note"
+                    >
+                        <i class="fa-regular fa-note-sticky"></i>
+                        Notes
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 FAVORITES CONTENT
+                 ================================================= -->
+
+            <section class="favorites-content">
+
+                <div class="favorites-section-heading">
+
+                    <div>
+
+                        <p class="section-eyebrow">
+                            SAVED ITEMS
+                        </p>
+
+                        <h2>
+                            Your Favorites
+                        </h2>
+
+                    </div>
+
+                    <span
+                        class="favorites-count"
+                        id="favoritesCount"
+                    >
+                        0 saved
+                    </span>
+
+                </div>
+
+
+                <!-- =============================================
+                     FAVORITES GRID
+                     ============================================= -->
+
+                <div
+                    class="favorites-grid"
+                    id="favoritesGrid"
+                >
+
+                    <!--
+                        Favorite cards are loaded by favorites.js.
+                    -->
+
+                </div>
+
+
+                <!-- =============================================
+                     EMPTY STATE
+                     ============================================= -->
+
+                <div
+                    class="favorites-empty"
+                    id="favoritesEmpty"
+                    hidden
+                >
+
+                    <div class="favorites-empty-icon">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </div>
+
+                    <h3>
+                        No favorites yet
+                    </h3>
+
+                    <p>
+                        Save useful resources and nearby places
+                        so you can find them quickly later.
+                    </p>
+
+                    <div class="empty-actions">
+
+                        <a
+                            href="/resources"
+                            class="primary-btn"
+                        >
+                            <i class="fa-solid fa-book-open"></i>
+                            Explore Resources
+                        </a>
+
+                        <a
+                            href="/map"
+                            class="secondary-btn"
+                        >
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            Find Places
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =============================================
+                     NO SEARCH RESULTS
+                     ============================================= -->
+
+                <div
+                    class="favorites-no-results"
+                    id="favoritesNoResults"
+                    hidden
+                >
+
+                    <div class="no-results-icon">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                    </div>
+
+                    <h3>
+                        Nothing found
+                    </h3>
+
+                    <p>
+                        Try searching with a different name
+                        or category.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         TOAST
+         ===================================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    >
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Removed from favorites.
+        </span>
+
+    </div>
+
+
+    <script src="favorites.js"></script>
+
+</body>
+
+</html>

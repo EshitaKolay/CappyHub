@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CappyHub — Dashboard</title>
+
+    <meta
+        name="description"
+        content="CappyHub student dashboard — quickly access your resources, notes, map and favorites."
+    >
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         NAVBAR
+         ===================================================== -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="/" class="logo">
+
+                <div class="logo-icon">
+                    <img
+                        src="assets/logo.png"
+                        alt="CappyHub logo"
+                    >
+                </div>
+
+                <div class="logo-text">
+
+                    <span>
+                        Cappy<span class="logo-highlight">Hub</span>
+                    </span>
+
+                    <small>
+                        Student Resource Finder
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <nav class="nav-links">
+
+                <a href="/" class="active">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+                <a href="/resources">
+                    <i class="fa-solid fa-book-open"></i>
+                    Resources
+                </a>
+
+                <a href="map.html">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    Map
+                </a>
+
+                <a href="/notes">
+                    <i class="fa-solid fa-note-sticky"></i>
+                    Notes
+                </a>
+
+                <a href="/about">
+                    <i class="fa-solid fa-circle-info"></i>
+                    About
+                </a>
+
+            </nav>
+
+
+            <div class="nav-actions">
+
+                <a
+                    href="/favorites"
+                    title="Favorites"
+                    aria-label="Favorites"
+                >
+                    <i class="fa-regular fa-heart"></i>
+                </a>
+
+                <a
+                    href="/profile"
+                    title="Profile"
+                    aria-label="Profile"
+                >
+                    <i class="fa-regular fa-user"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         DASHBOARD
+         ===================================================== -->
+
+    <main class="dashboard-page">
+
+        <div class="dashboard-container">
+
+
+            <!-- =================================================
+                 WELCOME SECTION
+                 ================================================= -->
+
+            <section class="welcome-section">
+
+                <div class="welcome-content">
+
+                    <p class="eyebrow">
+                        YOUR STUDY SPACE
+                    </p>
+
+                    <h1>
+                        Welcome back,
+                        <span id="userName">
+                            Student
+                        </span>
+                    </h1>
+
+                    <p class="welcome-description">
+                        Find useful resources, organize your
+                        notes and discover places that make
+                        studying easier.
+                    </p>
+
+                </div>
+
+
+                <div class="welcome-actions">
+
+                    <a
+                        href="/resources"
+                        class="primary-btn"
+                    >
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Explore Resources
+                    </a>
+
+                    <a
+                        href="/map"
+                        class="secondary-btn"
+                    >
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        Find Nearby
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 QUICK ACCESS
+                 ================================================= -->
+
+            <section class="quick-access">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-eyebrow">
+                            QUICK ACCESS
+                        </p>
+
+                        <h2>
+                            Everything you need
+                        </h2>
+                    </div>
+
+                </div>
+
+
+                <div class="quick-grid">
+
+
+                    <!-- Resources -->
+
+                    <a
+                        href="/resources"
+                        class="quick-card resources-card"
+                    >
+
+                        <div class="quick-card-icon">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+
+                        <div class="quick-card-content">
+
+                            <h3>
+                                Resources
+                            </h3>
+
+                            <p>
+                                Explore useful courses,
+                                tutorials and study materials.
+                            </p>
+
+                        </div>
+
+                        <i
+                            class="fa-solid fa-arrow-right quick-arrow"
+                        ></i>
+
+                    </a>
+
+
+                    <!-- Map -->
+
+                    <a
+                        href="/map"
+                        class="quick-card map-card"
+                    >
+
+                        <div class="quick-card-icon">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                        </div>
+
+                        <div class="quick-card-content">
+
+                            <h3>
+                                Nearby
+                            </h3>
+
+                            <p>
+                                Find libraries, classes,
+                                printing shops and study spaces.
+                            </p>
+
+                        </div>
+
+                        <i
+                            class="fa-solid fa-arrow-right quick-arrow"
+                        ></i>
+
+                    </a>
+
+
+                    <!-- Notes -->
+
+                    <a
+                        href="/notes"
+                        class="quick-card notes-card"
+                    >
+
+                        <div class="quick-card-icon">
+                            <i class="fa-solid fa-note-sticky"></i>
+                        </div>
+
+                        <div class="quick-card-content">
+
+                            <h3>
+                                My Notes
+                            </h3>
+
+                            <p>
+                                Create folders and keep
+                                your study notes organized.
+                            </p>
+
+                        </div>
+
+                        <i
+                            class="fa-solid fa-arrow-right quick-arrow"
+                        ></i>
+
+                    </a>
+
+
+                    <!-- Favorites -->
+
+                    <a
+                        href="/favorites"
+                        class="quick-card favorites-card"
+                    >
+
+                        <div class="quick-card-icon">
+                            <i class="fa-regular fa-heart"></i>
+                        </div>
+
+                        <div class="quick-card-content">
+
+                            <h3>
+                                Favorites
+                            </h3>
+
+                            <p>
+                                Quickly access the resources
+                                and places you saved.
+                            </p>
+
+                        </div>
+
+                        <i
+                            class="fa-solid fa-arrow-right quick-arrow"
+                        ></i>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 DASHBOARD CONTENT
+                 ================================================= -->
+
+            <section class="dashboard-grid">
+
+
+                <!-- =================================================
+                     RECENT RESOURCES
+                     ================================================= -->
+
+                <div class="dashboard-card recent-resources-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <p class="section-eyebrow">
+                                KEEP LEARNING
+                            </p>
+
+                            <h2>
+                                Popular Resources
+                            </h2>
+
+                        </div>
+
+                        <a
+                            href="/resources"
+                            class="view-all-link"
+                        >
+                            View all
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+
+                    <div
+                        class="resource-preview-list"
+                        id="resourcePreviewList"
+                    >
+
+                        <!-- Java -->
+
+                        <a
+                            href="/resources"
+                            class="resource-preview"
+                        >
+
+                            <div class="resource-icon">
+                                <i class="fa-brands fa-java"></i>
+                            </div>
+
+                            <div class="resource-info">
+
+                                <h3>
+                                    Java Programming
+                                </h3>
+
+                                <span>
+                                    Programming
+                                </span>
+
+                            </div>
+
+                            <i
+                                class="fa-solid fa-chevron-right"
+                            ></i>
+
+                        </a>
+
+
+                        <!-- SQL -->
+
+                        <a
+                            href="/resources"
+                            class="resource-preview"
+                        >
+
+                            <div class="resource-icon">
+                                <i class="fa-solid fa-database"></i>
+                            </div>
+
+                            <div class="resource-info">
+
+                                <h3>
+                                    SQL & Databases
+                                </h3>
+
+                                <span>
+                                    Database
+                                </span>
+
+                            </div>
+
+                            <i
+                                class="fa-solid fa-chevron-right"
+                            ></i>
+
+                        </a>
+
+
+                        <!-- JavaScript -->
+
+                        <a
+                            href="/resources"
+                            class="resource-preview"
+                        >
+
+                            <div class="resource-icon">
+                                <i class="fa-brands fa-js"></i>
+                            </div>
+
+                            <div class="resource-info">
+
+                                <h3>
+                                    JavaScript
+                                </h3>
+
+                                <span>
+                                    Web Development
+                                </span>
+
+                            </div>
+
+                            <i
+                                class="fa-solid fa-chevron-right"
+                            ></i>
+
+                        </a>
+
+
+                        <!-- Machine Learning -->
+
+                        <a
+                            href="/resources"
+                            class="resource-preview"
+                        >
+
+                            <div class="resource-icon">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+
+                            <div class="resource-info">
+
+                                <h3>
+                                    Machine Learning
+                                </h3>
+
+                                <span>
+                                    Artificial Intelligence
+                                </span>
+
+                            </div>
+
+                            <i
+                                class="fa-solid fa-chevron-right"
+                            ></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     NOTES PREVIEW
+                     ================================================= -->
+
+                <div class="dashboard-card notes-preview-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <p class="section-eyebrow">
+                                YOUR WORK
+                            </p>
+
+                            <h2>
+                                Recent Notes
+                            </h2>
+
+                        </div>
+
+                        <a
+                            href="/notes"
+                            class="view-all-link"
+                        >
+                            Open Notes
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+
+                    <div
+                        class="recent-notes-list"
+                        id="recentNotesList"
+                    >
+
+                        <div class="dashboard-empty">
+
+                            <div class="dashboard-empty-icon">
+                                <i class="fa-regular fa-note-sticky"></i>
+                            </div>
+
+                            <h3>
+                                No recent notes
+                            </h3>
+
+                            <p>
+                                Create your first note and
+                                it will appear here.
+                            </p>
+
+                            <a
+                                href="/notes"
+                                class="small-primary-btn"
+                            >
+                                Create Note
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 STUDY TIP
+                 ================================================= -->
+
+            <section class="study-tip">
+
+                <div class="study-tip-icon">
+
+                    <i class="fa-solid fa-lightbulb"></i>
+
+                </div>
+
+
+                <div class="study-tip-content">
+
+                    <p class="section-eyebrow">
+                        TODAY'S STUDY TIP
+                    </p>
+
+                    <h2>
+                        Small steps make studying easier.
+                    </h2>
+
+                    <p>
+                        Break a large topic into smaller
+                        sections and focus on one section
+                        at a time.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+
+    <script src="dashboard.js"></script>
+
+</body>
+
+</html>

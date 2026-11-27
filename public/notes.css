@@ -1,0 +1,1753 @@
+/* =========================================================
+   CAPPYHUB — NOTES PAGE
+   ========================================================= */
+
+
+/* =========================================================
+   1. ROOT / DESIGN VARIABLES
+   ========================================================= */
+
+:root {
+
+    /* ---------- CappyHub Colors ---------- */
+
+    --forest-green: #516345;
+    --olive-green: #818D47;
+
+    --deep-burgundy: #8B2C3D;
+    --muted-gold: #C9A051;
+    --dusty-rose: #A87D82;
+
+    --warm-cream: #F5F0E6;
+    --deep-green: #292B24;
+    --soft-white: #FFFDF8;
+
+    /* ---------- Typography ---------- */
+
+    --font-body: "Inter", sans-serif;
+    --font-display: "DM Serif Display", serif;
+
+    /* ---------- Layout ---------- */
+
+    --max-width: 1380px;
+
+    /* ---------- Borders ---------- */
+
+    --border: rgba(41, 43, 36, 0.12);
+
+    /* ---------- Shadows ---------- */
+
+    --shadow-soft:
+        0 8px 25px rgba(41, 43, 36, 0.08);
+
+    --shadow-medium:
+        0 15px 35px rgba(41, 43, 36, 0.12);
+
+    /* ---------- Radius ---------- */
+
+    --radius-small: 7px;
+    --radius-medium: 12px;
+    --radius-large: 16px;
+
+    /* ---------- Transitions ---------- */
+
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+}
+
+
+/* =========================================================
+   2. RESET
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+
+    font-family: var(--font-body);
+
+    background: var(--warm-cream);
+
+    color: var(--deep-green);
+
+    line-height: 1.6;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* =========================================================
+   3. NAVBAR
+   ========================================================= */
+
+.navbar {
+    width: 100%;
+    height: 82px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 clamp(22px, 3vw, 55px);
+
+    background: var(--soft-white);
+
+    border-bottom: 1px solid var(--border);
+
+    position: relative;
+    z-index: 1000;
+}
+
+.nav-container {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+}
+
+
+/* ---------- Logo ---------- */
+
+.logo {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 230px;
+}
+
+.logo-icon {
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-icon img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+
+    line-height: 1.05;
+}
+
+.logo-text > span {
+    font-family: var(--font-display);
+
+    font-size: 25px;
+
+    color: var(--forest-green);
+}
+
+.logo-highlight {
+    color: var(--forest-green);
+}
+
+.logo-text small {
+    margin-top: 4px;
+
+    font-size: 10px;
+    font-weight: 500;
+
+    color: var(--forest-green);
+}
+
+
+/* ---------- Navigation ---------- */
+
+.nav-links {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: clamp(18px, 2.2vw, 38px);
+}
+
+.nav-links a {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 9px 4px;
+
+    color: var(--deep-green);
+
+    font-size: 15px;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    position: relative;
+
+    transition: color var(--transition-fast);
+}
+
+.nav-links a i {
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: var(--deep-burgundy);
+}
+
+.nav-links a.active {
+    color: var(--deep-burgundy);
+}
+
+.nav-links a.active::after {
+    content: "";
+
+    position: absolute;
+
+    left: 4px;
+    right: 4px;
+
+    bottom: 0;
+
+    height: 2px;
+
+    background: var(--deep-burgundy);
+
+    border-radius: 10px;
+}
+
+
+/* ---------- Right actions ---------- */
+
+.nav-actions {
+    min-width: 230px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 18px;
+}
+
+.nav-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--deep-green);
+
+    font-size: 16px;
+
+    transition:
+        color var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.nav-actions a:hover {
+    color: var(--deep-burgundy);
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   4. NOTES PAGE
+   ========================================================= */
+
+.notes-page {
+    min-height: calc(100vh - 82px);
+
+    padding: 55px 0 70px;
+
+    background: var(--warm-cream);
+}
+
+.notes-container {
+    width: min(100% - 50px, var(--max-width));
+
+    margin-inline: auto;
+}
+
+
+/* =========================================================
+   5. PAGE HEADER
+   ========================================================= */
+
+.notes-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 30px;
+
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    margin-bottom: 7px;
+
+    color: var(--deep-burgundy);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+}
+
+.notes-header h1 {
+    margin-bottom: 7px;
+
+    font-family: var(--font-display);
+
+    font-size: clamp(38px, 4vw, 56px);
+    font-weight: 400;
+
+    line-height: 1.1;
+
+    color: var(--forest-green);
+}
+
+.notes-description {
+    max-width: 600px;
+
+    color: rgba(41, 43, 36, 0.68);
+
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   6. BUTTONS
+   ========================================================= */
+
+.primary-btn,
+.secondary-btn,
+.danger-button,
+.danger-icon-button,
+.icon-button,
+.back-button,
+.save-button {
+    border: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+
+/* ---------- Primary ---------- */
+
+.primary-btn {
+    padding: 11px 18px;
+
+    border-radius: 9px;
+
+    background: var(--forest-green);
+
+    color: var(--soft-white);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.primary-btn:hover {
+    background: var(--olive-green);
+
+    transform: translateY(-1px);
+
+    box-shadow: var(--shadow-soft);
+}
+
+
+/* ---------- Secondary ---------- */
+
+.secondary-btn {
+    padding: 10px 16px;
+
+    border: 1px solid rgba(81, 99, 69, 0.25);
+
+    border-radius: 9px;
+
+    background: var(--soft-white);
+
+    color: var(--forest-green);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.secondary-btn:hover {
+    border-color: var(--forest-green);
+
+    background: rgba(81, 99, 69, 0.06);
+}
+
+
+/* ---------- Icon button ---------- */
+
+.icon-button {
+    width: 36px;
+    height: 36px;
+
+    border-radius: 8px;
+
+    background: var(--warm-cream);
+
+    color: var(--forest-green);
+
+    font-size: 14px;
+}
+
+.icon-button:hover {
+    background: var(--forest-green);
+
+    color: var(--soft-white);
+}
+
+
+/* ---------- Danger icon ---------- */
+
+.danger-icon-button {
+    width: 38px;
+    height: 38px;
+
+    border-radius: 8px;
+
+    background: rgba(139, 44, 61, 0.07);
+
+    color: var(--deep-burgundy);
+
+    font-size: 14px;
+}
+
+.danger-icon-button:hover {
+    background: var(--deep-burgundy);
+
+    color: var(--soft-white);
+}
+
+
+/* =========================================================
+   7. SEARCH
+   ========================================================= */
+
+.notes-search {
+    width: 100%;
+
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 0 16px;
+
+    margin-bottom: 25px;
+
+    background: var(--soft-white);
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    box-shadow: 0 3px 12px rgba(41, 43, 36, 0.03);
+}
+
+.notes-search i {
+    color: var(--dusty-rose);
+
+    font-size: 15px;
+}
+
+.notes-search input {
+    width: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: var(--deep-green);
+
+    font-size: 14px;
+}
+
+.notes-search input::placeholder {
+    color: rgba(41, 43, 36, 0.45);
+}
+
+
+/* =========================================================
+   8. NOTES WORKSPACE
+   ========================================================= */
+
+.notes-workspace {
+    min-height: 620px;
+
+    display: grid;
+
+    grid-template-columns: 280px minmax(0, 1fr);
+
+    background: var(--soft-white);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-large);
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow-soft);
+}
+
+
+/* =========================================================
+   9. FOLDER PANEL
+   ========================================================= */
+
+.folder-panel {
+    min-width: 0;
+
+    padding: 22px;
+
+    background: #F9F6EF;
+
+    border-right: 1px solid var(--border);
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+}
+
+.panel-heading h2 {
+    font-family: var(--font-display);
+
+    font-size: 25px;
+    font-weight: 400;
+
+    color: var(--forest-green);
+}
+
+.panel-heading span {
+    display: block;
+
+    margin-top: 2px;
+
+    color: rgba(41, 43, 36, 0.52);
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   10. FOLDER LIST
+   ========================================================= */
+
+.folder-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.folder-item {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 11px 12px;
+
+    border: 1px solid transparent;
+
+    border-radius: 9px;
+
+    background: transparent;
+
+    color: var(--deep-green);
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+.folder-item:hover {
+    background: rgba(81, 99, 69, 0.07);
+}
+
+.folder-item.active {
+    background: rgba(81, 99, 69, 0.11);
+
+    border-color: rgba(81, 99, 69, 0.15);
+}
+
+.folder-item > i {
+    color: var(--muted-gold);
+
+    font-size: 17px;
+}
+
+.folder-item-info {
+    min-width: 0;
+
+    flex: 1;
+}
+
+.folder-item-name {
+    display: block;
+
+    overflow: hidden;
+
+    color: var(--deep-green);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.folder-item-count {
+    display: block;
+
+    margin-top: 1px;
+
+    color: rgba(41, 43, 36, 0.5);
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   11. EMPTY FOLDERS
+   ========================================================= */
+
+.empty-folders {
+    padding: 40px 12px;
+
+    text-align: center;
+}
+
+.empty-folders > i {
+    margin-bottom: 14px;
+
+    color: var(--dusty-rose);
+
+    font-size: 32px;
+}
+
+.empty-folders h3 {
+    margin-bottom: 5px;
+
+    color: var(--forest-green);
+
+    font-family: var(--font-display);
+
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.empty-folders p {
+    margin-bottom: 17px;
+
+    color: rgba(41, 43, 36, 0.55);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   12. NOTES PANEL
+   ========================================================= */
+
+.notes-panel {
+    min-width: 0;
+
+    position: relative;
+
+    background: var(--soft-white);
+}
+
+
+/* =========================================================
+   13. EMPTY NOTES STATE
+   ========================================================= */
+
+.notes-empty-state {
+    min-height: 620px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px;
+
+    text-align: center;
+}
+
+.empty-illustration {
+    width: 70px;
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 20px;
+
+    border-radius: 50%;
+
+    background: rgba(81, 99, 69, 0.09);
+
+    color: var(--forest-green);
+
+    font-size: 28px;
+}
+
+.notes-empty-state h2 {
+    margin-bottom: 6px;
+
+    font-family: var(--font-display);
+
+    font-size: 28px;
+    font-weight: 400;
+
+    color: var(--forest-green);
+}
+
+.notes-empty-state p {
+    max-width: 350px;
+
+    color: rgba(41, 43, 36, 0.55);
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   14. FOLDER CONTENT
+   ========================================================= */
+
+.folder-content {
+    padding: 25px;
+}
+
+.folder-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid var(--border);
+
+    margin-bottom: 22px;
+}
+
+.folder-title-row {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.folder-title-row i {
+    color: var(--muted-gold);
+
+    font-size: 22px;
+}
+
+.folder-title-row h2 {
+    font-family: var(--font-display);
+
+    font-size: 28px;
+    font-weight: 400;
+
+    color: var(--forest-green);
+}
+
+.folder-header p {
+    margin-top: 3px;
+    margin-left: 32px;
+
+    color: rgba(41, 43, 36, 0.5);
+
+    font-size: 12px;
+}
+
+.folder-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+}
+
+
+/* =========================================================
+   15. NOTES GRID
+   ========================================================= */
+
+.notes-list {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fill, minmax(230px, 1fr));
+
+    gap: 16px;
+}
+
+
+/* =========================================================
+   16. NOTE CARD
+   ========================================================= */
+
+.note-card {
+    min-height: 190px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 18px;
+
+    background: var(--soft-white);
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 12px rgba(41, 43, 36, 0.04);
+
+    transition:
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+.note-card:hover {
+    transform: translateY(-2px);
+
+    border-color: rgba(81, 99, 69, 0.25);
+
+    box-shadow: var(--shadow-soft);
+}
+
+.note-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 12px;
+}
+
+.note-card-header h3 {
+    overflow: hidden;
+
+    color: var(--forest-green);
+
+    font-family: var(--font-display);
+
+    font-size: 20px;
+    font-weight: 400;
+
+    line-height: 1.2;
+
+    text-overflow: ellipsis;
+}
+
+.note-card-menu {
+    width: 30px;
+    height: 30px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: transparent;
+
+    color: rgba(41, 43, 36, 0.45);
+}
+
+.note-card-menu:hover {
+    background: rgba(139, 44, 61, 0.08);
+
+    color: var(--deep-burgundy);
+}
+
+.note-card-preview {
+    flex: 1;
+
+    overflow: hidden;
+
+    color: rgba(41, 43, 36, 0.65);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    max-height: 102px;
+}
+
+.note-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-top: 13px;
+    margin-top: 14px;
+
+    border-top: 1px solid rgba(41, 43, 36, 0.08);
+
+    color: rgba(41, 43, 36, 0.45);
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   17. EMPTY NOTES
+   ========================================================= */
+
+.empty-notes {
+    grid-column: 1 / -1;
+
+    padding: 65px 20px;
+
+    text-align: center;
+}
+
+.empty-notes > i {
+    margin-bottom: 14px;
+
+    color: var(--dusty-rose);
+
+    font-size: 32px;
+}
+
+.empty-notes h3 {
+    margin-bottom: 5px;
+
+    color: var(--forest-green);
+
+    font-family: var(--font-display);
+
+    font-size: 21px;
+    font-weight: 400;
+}
+
+.empty-notes p {
+    color: rgba(41, 43, 36, 0.55);
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   18. NOTE EDITOR
+   ========================================================= */
+
+.note-editor {
+    min-height: 620px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 25px;
+}
+
+
+/* ---------- Editor header ---------- */
+
+.editor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-bottom: 16px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.back-button {
+    padding: 7px 0;
+
+    background: transparent;
+
+    color: var(--forest-green);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.back-button:hover {
+    color: var(--deep-burgundy);
+}
+
+.editor-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+}
+
+
+/* ---------- Save ---------- */
+
+.save-button {
+    padding: 9px 16px;
+
+    border-radius: 8px;
+
+    background: var(--forest-green);
+
+    color: var(--soft-white);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.save-button:hover {
+    background: var(--olive-green);
+}
+
+
+/* ---------- Delete ---------- */
+
+.danger-button {
+    padding: 9px 15px;
+
+    border-radius: 8px;
+
+    background: rgba(139, 44, 61, 0.08);
+
+    color: var(--deep-burgundy);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.danger-button:hover {
+    background: var(--deep-burgundy);
+
+    color: var(--soft-white);
+}
+
+
+/* =========================================================
+   19. NOTE TITLE
+   ========================================================= */
+
+.note-title-input {
+    width: 100%;
+
+    padding: 22px 0 12px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: var(--forest-green);
+
+    font-family: var(--font-display);
+
+    font-size: clamp(28px, 3vw, 40px);
+
+    line-height: 1.2;
+}
+
+.note-title-input::placeholder {
+    color: rgba(81, 99, 69, 0.4);
+}
+
+
+/* =========================================================
+   20. EDITOR TOOLBAR
+   ========================================================= */
+
+.editor-toolbar {
+    display: flex;
+    align-items: center;
+
+    gap: 4px;
+
+    padding: 8px 10px;
+
+    margin-bottom: 12px;
+
+    background: #F9F6EF;
+
+    border: 1px solid var(--border);
+
+    border-radius: 9px;
+}
+
+.toolbar-button {
+    min-width: 34px;
+    height: 32px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: transparent;
+
+    color: var(--deep-green);
+
+    font-size: 13px;
+}
+
+.toolbar-button:hover {
+    background: rgba(81, 99, 69, 0.1);
+
+    color: var(--forest-green);
+}
+
+.toolbar-button.active {
+    background: var(--forest-green);
+
+    color: var(--soft-white);
+}
+
+.toolbar-divider {
+    width: 1px;
+    height: 22px;
+
+    margin: 0 5px;
+
+    background: var(--border);
+}
+
+
+/* ---------- Text sizes ---------- */
+
+.size-button {
+    font-size: 11px;
+
+    font-weight: 500;
+}
+
+.size-button.medium {
+    font-size: 15px;
+}
+
+.size-button.large {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+
+/* ---------- Highlight ---------- */
+
+.highlight-button {
+    color: var(--muted-gold);
+}
+
+
+/* =========================================================
+   21. NOTE BODY
+   ========================================================= */
+
+.note-body {
+    flex: 1;
+
+    min-height: 390px;
+
+    padding: 10px 4px;
+
+    outline: none;
+
+    color: var(--deep-green);
+
+    font-family: var(--font-body);
+
+    font-size: 15px;
+
+    line-height: 1.85;
+
+    overflow-y: auto;
+}
+
+.note-body:empty::before {
+    content: attr(data-placeholder);
+
+    color: rgba(41, 43, 36, 0.35);
+
+    pointer-events: none;
+}
+
+
+/* Text sizes applied by editor */
+
+.note-body .text-small {
+    font-size: 13px;
+}
+
+.note-body .text-medium {
+    font-size: 16px;
+}
+
+.note-body .text-large {
+    font-size: 21px;
+}
+
+
+/* Highlighted text */
+
+.note-body .highlight {
+    background: rgba(201, 160, 81, 0.42);
+
+    padding: 1px 3px;
+
+    border-radius: 3px;
+}
+
+
+/* =========================================================
+   22. EDITOR FOOTER
+   ========================================================= */
+
+.editor-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-top: 12px;
+
+    border-top: 1px solid var(--border);
+
+    color: rgba(41, 43, 36, 0.45);
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   23. MODAL
+   ========================================================= */
+
+.modal-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 2000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(41, 43, 36, 0.42);
+
+    backdrop-filter: blur(3px);
+}
+
+.modal {
+    width: min(100%, 440px);
+
+    position: relative;
+
+    padding: 30px;
+
+    background: var(--soft-white);
+
+    border-radius: 16px;
+
+    box-shadow: var(--shadow-medium);
+}
+
+.modal-close {
+    position: absolute;
+
+    top: 14px;
+    right: 14px;
+
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: rgba(41, 43, 36, 0.5);
+
+    font-size: 15px;
+}
+
+.modal-close:hover {
+    background: rgba(139, 44, 61, 0.08);
+
+    color: var(--deep-burgundy);
+}
+
+.modal-icon {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 15px;
+
+    border-radius: 12px;
+
+    background: rgba(201, 160, 81, 0.13);
+
+    color: var(--muted-gold);
+
+    font-size: 20px;
+}
+
+.modal h2 {
+    margin-bottom: 5px;
+
+    color: var(--forest-green);
+
+    font-family: var(--font-display);
+
+    font-size: 28px;
+    font-weight: 400;
+}
+
+.modal > p {
+    margin-bottom: 22px;
+
+    color: rgba(41, 43, 36, 0.58);
+
+    font-size: 13px;
+}
+
+.modal label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--deep-green);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.modal input {
+    width: 100%;
+
+    height: 44px;
+
+    padding: 0 13px;
+
+    margin-bottom: 20px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    outline: none;
+
+    background: var(--warm-cream);
+
+    color: var(--deep-green);
+
+    font-size: 13px;
+
+    transition: border-color var(--transition-fast);
+}
+
+.modal input:focus {
+    border-color: var(--forest-green);
+
+    background: var(--soft-white);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    gap: 9px;
+}
+
+
+/* =========================================================
+   24. TOAST
+   ========================================================= */
+
+.toast {
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    z-index: 3000;
+
+    max-width: 380px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 12px 16px;
+
+    background: var(--deep-green);
+
+    color: var(--soft-white);
+
+    border-radius: 9px;
+
+    box-shadow: var(--shadow-medium);
+
+    font-size: 13px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(15px);
+
+    transition:
+        opacity var(--transition-normal),
+        visibility var(--transition-normal),
+        transform var(--transition-normal);
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+.toast i {
+    color: var(--muted-gold);
+}
+
+
+/* =========================================================
+   25. HIDDEN
+   ========================================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================================
+   26. TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .nav-container {
+        gap: 15px;
+    }
+
+    .logo {
+        min-width: auto;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .nav-links a span {
+        display: inline;
+    }
+
+    .nav-actions {
+        min-width: auto;
+    }
+
+    .notes-workspace {
+        grid-template-columns: 235px minmax(0, 1fr);
+    }
+
+    .folder-actions {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+}
+
+
+/* =========================================================
+   27. MOBILE
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+    .navbar {
+        height: auto;
+
+        padding: 12px 18px;
+    }
+
+    .nav-container {
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        width: 100%;
+    }
+
+    .nav-links {
+        order: 3;
+
+        width: 100%;
+
+        overflow-x: auto;
+
+        justify-content: flex-start;
+
+        padding-bottom: 3px;
+    }
+
+    .nav-links a {
+        flex-shrink: 0;
+    }
+
+    .nav-actions {
+        margin-left: auto;
+    }
+
+    .notes-page {
+        padding: 35px 0 50px;
+    }
+
+    .notes-container {
+        width: min(100% - 28px, var(--max-width));
+    }
+
+    .notes-header {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .notes-header .primary-btn {
+        width: 100%;
+    }
+
+    .notes-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .folder-panel {
+        border-right: none;
+
+        border-bottom: 1px solid var(--border);
+    }
+
+    .folder-list {
+        max-height: 230px;
+
+        overflow-y: auto;
+    }
+
+    .folder-header {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .folder-actions {
+        width: 100%;
+
+        justify-content: flex-start;
+    }
+
+    .notes-list {
+        grid-template-columns: 1fr;
+    }
+
+    .note-editor {
+        padding: 18px;
+    }
+
+    .editor-header {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .editor-actions {
+        width: 100%;
+    }
+
+    .editor-actions button {
+        flex: 1;
+    }
+}
+
+
+/* =========================================================
+   28. SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .logo-text > span {
+        font-size: 22px;
+    }
+
+    .logo-text small {
+        font-size: 9px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .nav-actions {
+        gap: 12px;
+    }
+
+    .notes-header h1 {
+        font-size: 38px;
+    }
+
+    .folder-content {
+        padding: 18px;
+    }
+
+    .folder-actions {
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .folder-actions .danger-icon-button {
+        width: 100%;
+    }
+
+    .editor-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .modal {
+        padding: 25px 20px;
+    }
+
+    .modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .modal-actions button {
+        width: 100%;
+    }
+
+    .toast {
+        right: 15px;
+        left: 15px;
+        bottom: 15px;
+
+        max-width: none;
+    }
+}
+
+
+/* =========================================================
+   29. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        transition-duration: 0.01ms !important;
+    }
+}
+.note-card-menu.favorite-active {
+    color: #8B2C3D;
+}
